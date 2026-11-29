@@ -23,6 +23,22 @@ semantic-preservation behavior for governed Ontario clinical text workflows.
 ProjectPHI is maintained by Thomas Swanick
 <thomas.swanick@mail.utoronto.ca>.
 
+## Suggested Starting Points
+
+- [Architecture](docs/02_architecture.md): pipeline stages, module boundaries,
+  and the three offset systems.
+- [Result models](src/project_phi/models.py) and
+  [single-note workflow](src/project_phi/note.py): public data structures and
+  orchestration around pyDeid.
+- [Reconstruction](src/project_phi/reconstruction.py) and
+  [date shifting](src/project_phi/date_shift.py): replacement policies and
+  deterministic patient-specific date offsets.
+- [Date-shift tests](tests/test_date_shift.py): deterministic offsets, interval
+  preservation, and original versus final replacement offsets.
+- [Audit privacy tests](tests/test_audit_privacy.py) and
+  [end-to-end tests](tests/test_synthetic_end_to_end.py): sanitized failures,
+  audit output, and clinical-context preservation using synthetic notes.
+
 ## Documentation
 
 Start with [docs/00_index.md](docs/00_index.md).
@@ -90,8 +106,8 @@ Key pages:
 Clone the repository:
 
 ```bash
-git clone <repo-url>
-cd project_phi
+git clone https://github.com/swanickt/ProjectPHI.git
+cd ProjectPHI
 ```
 
 ProjectPHI uses `uv` for the recommended lab-local setup. If `uv` is not
@@ -106,7 +122,7 @@ Create a Python 3.11 environment and install the project:
 ```bash
 uv venv .venv --python 3.11
 source .venv/bin/activate
-uv sync --extra dev
+uv sync --locked --extra dev
 ```
 
 The first sync needs internet access because `uv` fetches pyDeid from the
@@ -251,8 +267,11 @@ pass-through, and protected clinical terms.
 
 ## Tests
 
+From the repository root, run the suite with the locked dependencies and the
+`dev` extra:
+
 ```bash
-PYTHONDONTWRITEBYTECODE=1 uv run python -m pytest -q tests
+PYTHONDONTWRITEBYTECODE=1 uv run --frozen --extra dev python -m pytest -q tests
 ```
 
 The tests use synthetic examples only and avoid asserting exact pyDeid
