@@ -8,15 +8,15 @@ For example, a patient’s initial assessment and follow-up may occur 30 days ap
 
 ProjectPHI is intended for use in governed research environments. It does not guarantee complete de-identification, anonymization, PHIPA or HIPAA compliance, or suitability for external data release.
 
-## Acknowledgements And Maintainer
+[Installation](#installation) · [Python Quick Start](#python-quick-start) · [Documentation](docs/00_index.md) · [Examples](docs/08_examples.md) · [Tests](#tests)
 
-ProjectPHI is built on pyDeid from GEMINI Medicine. pyDeid provides the core
-PHI detection, pruning, and fallback replacement behavior. ProjectPHI adds
-project-specific reconstruction, audit, date-shifting, alias-stability, and
-semantic-preservation behavior for governed Ontario clinical text workflows.
+## Acknowledgements and Maintainer
 
-ProjectPHI is maintained by Thomas Swanick
-<thomas.swanick@mail.utoronto.ca>.
+ProjectPHI builds on [pyDeid](https://github.com/GEMINI-Medicine/pyDeid), developed by GEMINI Medicine, which provides the underlying PHI detection, pruning, and fallback replacement functionality.
+
+ProjectPHI is maintained by [Thomas Swanick](https://github.com/swanickt) ([thomas.swanick@mail.utoronto.ca](mailto:thomas.swanick@mail.utoronto.ca)).
+
+Please use synthetic examples when reporting issues. Do not include real clinical records, patient identifiers, or other sensitive information.
 
 ## Suggested Starting Points
 
