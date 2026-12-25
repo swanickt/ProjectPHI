@@ -1,17 +1,12 @@
 # ProjectPHI
 
-ProjectPHI is an Ontario/Canadian clinical free-text
-de-identification pipeline built around
-[`pyDeid`](https://github.com/GEMINI-Medicine/pyDeid).
+ProjectPHI is a clinical text de-identification pipeline built on [pyDeid](https://github.com/GEMINI-Medicine/pyDeid) for research involving Ontario and Canadian clinical records.
 
-It is designed for governed research workflows that need identifier risk
-reduction before review and possible model-training candidate preparation.
-The project removes concrete identifiers while preserving clinically meaningful
-language where possible.
+It extends pyDeid with patient-specific date shifting, consistent name replacements, auditable text reconstruction, and safeguards for preserving clinically meaningful information.
 
-ProjectPHI is not a legal certification tool. It does not claim full
-de-identification, anonymization, PHIPA compliance, HIPAA compliance, or
-external-release safety.
+For example, a patient’s initial assessment and follow-up may occur 30 days apart. When stable date shifting is enabled, ProjectPHI applies the same patient-specific offset to both detected dates, preserving the 30-day interval while changing the dates themselves. See the [date-shift tests](tests/test_date_shift.py) for synthetic examples.
+
+ProjectPHI is intended for use in governed research environments. It does not guarantee complete de-identification, anonymization, PHIPA or HIPAA compliance, or suitability for external data release.
 
 ## Acknowledgements And Maintainer
 
